@@ -1,52 +1,27 @@
 # Otto Documentation
 
-Otto is an automated security scanning service that inspects repositories for code vulnerabilities, suggests fixes, and audits network ports and API specifications.
-
-## Purpose
-
-Otto runs automated security checks on your repositories to:
-- Detect serious and minor security vulnerabilities in source code.
-- Provide AI-assisted suggested fixes with one-click pull request generation.
-- Test exposed network ports and validate OpenAPI endpoints.
+Otto is an application security tool that inspects repositories for code vulnerabilities, suggests fixes, and audits network ports and API specifications.
 
 ## CLI Setup
 
-### 1. Installation
+### Installation
 
-Navigate to the cli folder and install dependencies:
-
-```bash
-cd cli
-npm install
-npm link
-```
-
-You can also run it directly with Node without linking:
+Clone the repo and install the CLI:
 
 ```bash
-node cli/bin/otto.js --help
+git clone https://github.com/349gill/otto && cd otto/cli
+npm install && npm link
 ```
 
-### 2. Environment Variables (Zero-Config by Default)
+### Running Scans
 
-The CLI and CI workflows come **pre-configured with default credentials** so you can scan immediately without exporting any variables.
-
-If you wish to point to a custom server or token, you can optionally override them:
-
-```bash
-export OTTO_API_URL="https://guide-carve-stout.ngrok-free.dev"
-export OTTO_TOKEN="FUYkX4XKMVnqtdTUu0LGYFMoBep5s8qo4MNHscibYOU="
-```
-
-### 3. Running Scans
-
-Scan the repository in your current directory (instantly works out of the box):
+Scan the repository in your current directory:
 
 ```bash
 otto scan
 ```
 
-Scan an explicit git repository:
+Scan a specific git repository (`-b` selects the branch):
 
 ```bash
 otto scan https://github.com/org/repo -b main
@@ -58,19 +33,13 @@ Output raw JSON results for scripting:
 otto scan --json
 ```
 
-## GitHub Integration & PR Comments
+## GitHub Integration & Rich PR Annotation
 
-To automatically scan pull requests and receive automated review comments with findings and fixes, first, install the following GitHub App: https://github.com/apps/otto-security
+To scan pull requests automatically and receive review comments with findings and fixes, first install the GitHub App: https://github.com/apps/otto-security
 
-### 1. Instant Setup (No Secrets Required)
+### Setup
 
-The GitHub Action workflow has `OTTO_API_URL` and `OTTO_TOKEN` pre-configured as built-in fallbacks. You **do not** need to manually add anything to GitHub Settings -> Secrets to get started!
-
-*(Optional)* If you want to use custom secrets, you can still add `OTTO_API_URL` and `OTTO_TOKEN` in **Settings -> Secrets and variables -> Actions**.
-
-### 2. Generate the Workflow
-
-Use the CLI to generate the workflow file:
+Use the CLI to generate the workflow file (`-e` sets the environment name):
 
 ```bash
 otto setup -e production
@@ -78,4 +47,4 @@ otto setup -e production
 
 This writes `.github/workflows/production.yml`. Commit and push this file to your repository.
 
-When any pull request is opened or updated, Otto triggers a scan and posts review comments with detected vulnerabilities and suggested fixes directly on the pull request!
+When a new pull request is opened, Otto triggers a scan and posts review comments with detected vulnerabilities and suggested fixes directly on the pull request.
